@@ -6,9 +6,10 @@
 - Cada fecha se calcula desde el día base más N ciclos; febrero no desplaza permanentemente el día del mes.
 - Años futuros: se suman todas las fechas de enero a diciembre con el costo activo de ese año. No se hereda un precio de otro año ni se aplica inflación automática.
 - Año actual: se estima lo pendiente desde hoy hasta diciembre. Los cambios ya completados no son gastos pendientes.
-- Si vencieron uno o varios ciclos sin reemplazo, se añade un solo banco pendiente en el año actual. Las fechas futuras mantienen el calendario teórico hasta registrar el cambio real. Si un ciclo vence hoy y ya había un pendiente, no se duplica.
-- Los años futuros no suman nuevamente el vencido. Se avisa que la planificación depende de atenderlo. No se crean órdenes ni registros de cambios por generar un presupuesto.
-- Un trabajo Programado es una referencia operativa; no añade un segundo costo ni modifica la fecha real del último reemplazo.
+- Si el ciclo venció antes de hoy sin reemplazo y no hay un cambio Programado con fecha de hoy en adelante, el UPS se muestra aparte como «pendiente vencido sin fecha de atención». No genera ciclos ni suma su costo al presupuesto anual; ese costo se informa por separado como referencia. Al programar el cambio se calculan los ciclos posteriores.
+- Si el UPS vencido tiene un cambio Programado con fecha de hoy en adelante, esa fecha es la atención del pendiente: se cuenta una sola vez, en el año en que está programada, y los ciclos siguientes parten de esa fecha hasta que se registre el cambio real.
+- Si el UPS no está vencido, un trabajo Programado es una referencia operativa: no añade un segundo costo ni modifica el calendario ni la fecha real del último reemplazo.
+- No se crean órdenes ni registros de cambios por generar un presupuesto.
 - UPS, cambios y baterías se cuentan por separado: 1 UPS con 4 baterías y 4 cambios requiere 16 baterías.
 - La consulta de años anteriores se rechaza: no hay un historial de presupuestos congelados ni de gastos reales.
 - Se excluyen agencias inactivas y UPS de baja o fuera de servicio. Las fechas o cantidades inválidas se muestran como datos por corregir.

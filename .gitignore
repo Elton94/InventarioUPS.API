@@ -32,3 +32,4 @@ backend/Migrations_Backup/
 
 # Auditoría local generada por la API
 backend/**/App_Data/
+

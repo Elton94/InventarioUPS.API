@@ -559,6 +559,7 @@ public sealed class UPSIdentityTests : IAsyncLifetime
     public async Task PrecioPorTipoSeAplicaSoloAlElegirDetalleYEnSuAnio()
     {
         var ups = Equipo("INV-COSTO-MODELO");
+        ups.FechaInstalacion = DateTime.Today;
         await service.CrearAsync(ups);
         context.Add(new PoliticaReemplazoBaterias { MesesReemplazoLocal = 3, MesesReemplazoForanea = 6 });
         context.Add(new CostoTipoBateria { TipoBateriaId = 1, Anio = 2029, CostoUnitario = 750 });
@@ -621,7 +622,8 @@ public sealed class UPSIdentityTests : IAsyncLifetime
         var admin = new CatalogoAdminService(context);
         var ciudad = (await admin.ListarAsync("ciudades")).Single();
         await admin.GuardarAsync("ciudades", ciudad.Id, new("SPS · nombre corregido", true, ciudad.PadreId, ciudad), 7, "Admin");
-        await service.CrearAsync(Equipo("INV-CIUDAD"));
+        var ups = Equipo("INV-CIUDAD");
+        await service.CrearAsync(ups);
         context.Add(new PoliticaReemplazoBaterias { MesesReemplazoLocal = 3, MesesReemplazoForanea = 6 });
         context.Mantenimientos.Add(new Mantenimiento
         {

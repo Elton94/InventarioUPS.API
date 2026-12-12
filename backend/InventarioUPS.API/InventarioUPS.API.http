@@ -1,6 +1,0 @@
-@InventarioUPS.API_HostAddress = https://localhost:5148
-
-GET {{InventarioUPS.API_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

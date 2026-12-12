@@ -168,8 +168,7 @@ El script recorta espacios exteriores; no inventa números de inventario o serie
 Las comparaciones no distinguen mayúsculas/minúsculas y conservan acentos.
 SQL Server protege contra duplicados incluso en escrituras simultáneas.
 
-Los archivos de migración históricos describen el esquema inicial; la actualización
-local se aplica con estos scripts. No use `Add-Migration` ni `Update-Database` para
+La actualización local se aplica con estos scripts. No use `Add-Migration` ni `Update-Database` para
 este cambio. El DbContext contiene el modelo utilizado por la aplicación.
 
 ## Eliminar costos de mantenimientos

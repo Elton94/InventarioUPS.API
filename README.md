@@ -20,8 +20,8 @@ Token de propiedad: `LEARN-CAP-8596457D`
 
 Todo lo de la entrega está en la carpeta `tesis`:
 
-- [Informe de práctica (Word)](tesis/documento.docx) y [su versión en PDF](tesis/documento.pdf)
-- [Presentación de la defensa](tesis/presentacion.pptx)
+- [Informe de práctica (Word)](tesis/UPSAssetManegement%20Informe.docx) y [su versión en PDF](tesis/UPSAssetManegement%20Informe.pdf)
+- [Presentación de la defensa](tesis/Presentaci%C3%B3n%20de%20defensa%20UPS%20%E2%80%94%20CEUTEC%20Actualizada.pptx)
 - [Guion del video demo](tesis/guion-demo.md)
 - Formularios de la práctica: [FO-GR-006, visita](tesis/formularios/fo_gr_006.pdf), [FO-GR-002, descripción de cargo](tesis/formularios/fo_gr_002.pdf) y [FO-GR-004, evaluación de la empresa](tesis/formularios/fo_gr_004.pdf)
 

@@ -1,5 +1,7 @@
 # Reglas de operación y proyección
 
+Estas son las reglas que sigue la aplicación para calcular el presupuesto de baterías y para registrar los cambios.
+
 ## Presupuesto
 
 - Se proyecta desde el último cambio completado, o desde la instalación cuando no hay cambios.
@@ -41,12 +43,6 @@ pero no retira equipos del inventario ni elimina necesidades de reemplazo.
 - El cambio no puede ser anterior a la instalación. Tampoco se puede mover la instalación a una fecha posterior a cambios ya registrados.
 - No se permiten dos cambios En proceso en la validación operativa; debe finalizarse el existente antes de iniciar o completar otro.
 
-## Aplicación local
+## Concurrencia
 
-Esta revisión incorpora el catálogo de baterías. Aplique primero
-`20260927_CatalogoBaterias.sql` y `20260927_AdministracionCatalogos.sql`, siguiendo el README de esta carpeta, y reinicie
-la API y el frontend. Las pruebas usan SQLite y no sustituyen la verificación
-con SQL Server local. Crear y editar cambios utiliza una transacción serializable
-para que la validación y el guardado sean atómicos. Un conflicto de bloqueo de SQL
-Server devuelve un mensaje para recargar y reintentar. No se ha realizado una
-prueba de carga concurrente en SQL Server desde este entorno.
+Crear y editar un cambio se hace dentro de una transacción serializable, para que la validación y el guardado ocurran juntos. Si SQL Server detecta un conflicto de bloqueo, la aplicación pide recargar e intentar de nuevo.

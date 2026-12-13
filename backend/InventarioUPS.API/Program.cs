@@ -117,7 +117,12 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+else
+{
+    app.UseHsts();
+}
 
+app.UseMiddleware<EncabezadosSeguridadMiddleware>();
 app.UseHttpsRedirection();
 app.UseCors("React");
 app.UseAuthentication();

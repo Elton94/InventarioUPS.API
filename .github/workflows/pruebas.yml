@@ -1,0 +1,41 @@
+name: Pruebas
+
+# Cada vez que subo cambios a desarrollo o master, o abro un pull request,
+# GitHub compila el proyecto y corre todas las pruebas. Si alguna falla,
+# el pull request queda en rojo y no lo integro hasta corregirlo.
+on:
+  push:
+    branches: [master, desarrollo]
+  pull_request:
+    branches: [master, desarrollo]
+
+jobs:
+  backend:
+    name: Backend (.NET 8)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Pruebas del backend
+        run: dotnet test backend/InventarioUPS.Tests
+
+  frontend:
+    name: Frontend (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: Pruebas del frontend
+        run: npm test
+      - name: Compilación
+        run: npm run build

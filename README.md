@@ -18,12 +18,12 @@ Token de propiedad: `LEARN-CAP-8596457D`
 
 ## Documentos de la práctica
 
-Los dejo en la raíz del repositorio para que estén a mano:
+Todo lo de la entrega está en la carpeta `tesis`:
 
-- [Informe de práctica (Word)](UPSAssetManegement%20Informe.docx). Esta es la ruta que uso para la verificación en Olisbel: `UPSAssetManegement Informe.docx`
-- [Informe de práctica (PDF)](UPSAssetManegement%20Informe.pdf)
-- [Presentación de la defensa](Presentaci%C3%B3n%20de%20defensa%20UPS%20%E2%80%94%20CEUTEC%20Actualizada.pptx)
+- [Informe de práctica (Word)](tesis/documento.docx) y [su versión en PDF](tesis/documento.pdf)
+- [Presentación de la defensa](tesis/presentacion.pptx)
 - [Guion del video demo](tesis/guion-demo.md)
+- Formularios de la práctica: [FO-GR-006, visita](tesis/formularios/fo_gr_006.pdf), [FO-GR-002, descripción de cargo](tesis/formularios/fo_gr_002.pdf) y [FO-GR-004, evaluación de la empresa](tesis/formularios/fo_gr_004.pdf)
 
 ## Qué hace la aplicación
 

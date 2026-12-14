@@ -43,7 +43,25 @@ No gestiona inspecciones, limpieza ni reparaciones generales; solo cambios de ba
 | API | ASP.NET Core 8 (C#), con JWT y permisos por rol |
 | Base de datos | SQL Server con Entity Framework Core |
 
-Hoy corre en mi equipo de desarrollo. La empresa no autoriza publicarla en la nube, así que el repositorio es lo único público.
+## Pruébala en línea
+
+Publiqué una copia de demostración en Azure: **https://witty-sea-0b1ec231e.4.azurestaticapps.net**
+
+Esa copia usa solo la base de demostración, con agencias, equipos y usuarios ficticios. La base real del banco sigue en mi equipo y nunca se sube. BAC autorizó publicar esta versión de demostración.
+
+Qué hay detrás:
+
+| Parte | Servicio de Azure |
+|---|---|
+| Interfaz | Static Web Apps, plan Free |
+| API | App Service Linux, plan Free F1 (`https://api-upsam-2941.azurewebsites.net`) |
+| Base de datos | Azure SQL Database, plan Basic, con la copia de `InventarioUPS_Demo` |
+
+La API está hecha en .NET 8, pero Azure ya solo ofrece .NET 10 en App Service, así que la publicada corre sobre .NET 10 con `DOTNET_ROLL_FORWARD=Major`. Actualizar el proyecto a .NET 10 queda como mejora pendiente.
+
+Como uso los planes gratuitos, la API se apaga cuando nadie la usa: la primera carga puede tardar unos 30 segundos.
+
+La publicación la hago a mano. El pipeline de GitHub Actions solo compila y corre las pruebas; no publica nada.
 
 ## Ramas y forma de trabajo
 

@@ -1,6 +1,7 @@
 ﻿using InventarioUPS.API.DTOs;
 using InventarioUPS.API.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace InventarioUPS.API.Controllers
 {
@@ -17,6 +18,7 @@ namespace InventarioUPS.API.Controllers
         }
 
         [HttpPost("login")]
+        [EnableRateLimiting("login")]
         public async Task<ActionResult<LoginResponseDTO>> Login(
             LoginRequestDTO request)
         {

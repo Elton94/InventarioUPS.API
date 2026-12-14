@@ -72,11 +72,26 @@ npm run build
 - La sesión usa un token JWT con vencimiento.
 - La API y el frontend envían los encabezados `X-Content-Type-Options`, `X-Frame-Options` y `Content-Security-Policy`. Fuera del ambiente de desarrollo, la API también envía HSTS.
 - Las escrituras quedan registradas en una bitácora con usuario, ruta y resultado (`App_Data/auditoria.log`, que no se sube al repositorio).
-- La cadena de conexión puede pasarse con la variable de entorno `ConnectionStrings__DefaultConnection`, sin escribirla en el código.
+- El inicio de sesión acepta 5 intentos por minuto desde una misma dirección IP. Al sexto, la API responde 429 y hay que esperar. Así un ataque de fuerza bruta no puede probar contraseñas sin parar.
+- Las consultas pasan por Entity Framework, que manda los valores como parámetros. Un texto como `' OR '1'='1' --` en el usuario se trata como texto y el login responde 401.
+- La clave JWT y la cadena de conexión no están en el repositorio. En mi equipo las guardo con `dotnet user-secrets`; publicada, la API las lee de la configuración de la aplicación. Si falta alguna, la API no arranca.
+- CORS solo acepta los orígenes de `Cors:Origenes`: en local, Vite; publicada, la dirección del frontend.
 
 ## Cómo ejecutarla
 
 Necesitas .NET 8, Node.js y una base de SQL Server. Antes de arrancar por primera vez, revisa [las instrucciones de la base de datos](backend/Database/README.md).
+
+La primera vez guarda la clave JWT en los secretos de usuario de tu equipo. Tiene que ser larga, de 32 caracteres o más, y no se comparte:
+
+```powershell
+dotnet user-secrets set "Jwt:Key" "<una clave larga y aleatoria>" --project backend/InventarioUPS.API
+```
+
+La cadena de conexión local está en `appsettings.Development.json` y usa la cuenta de Windows, sin contraseña. Si tu servidor de SQL Server tiene otro nombre, cámbiala con user-secrets en lugar de editar el archivo:
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<tu cadena>" --project backend/InventarioUPS.API
+```
 
 Instala las dependencias del frontend (solo la primera vez):
 
@@ -105,6 +120,8 @@ Abre la dirección que muestre Vite. Intenta usar el puerto 5173 y, si está ocu
 En desarrollo, el navegador pide `/api` al mismo origen del frontend y Vite reenvía esas solicitudes a `https://localhost:7295`, que es el perfil `https` del backend. Así no hay problemas de CORS aunque Vite cambie de puerto. Si ves `ECONNREFUSED`, revisa que la API esté corriendo en el puerto 7295.
 
 `VITE_API_URL` solo se usa al compilar para producción. Si no la configuras, la compilación usa `/api` y el servidor donde se publique debe redirigir esa ruta a la API.
+
+Los pasos para publicarla en Azure están en [docs/publicacion-azure.md](docs/publicacion-azure.md).
 
 ## Para traer los últimos cambios
 
